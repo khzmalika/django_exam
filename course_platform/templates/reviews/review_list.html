@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Отзывы на курс</h1>
+
+<a href="{% url 'course_list' %}" class="btn btn-secondary mb-3">← Назад к курсам</a>
+
+{% if reviews %}
+    {% for review in reviews %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5>{{ review.user.username }}</h5>
+            <p>Рейтинг: {{ review.rating }}/5</p>
+            <p>{{ review.comment }}</p>
+            <small class="text-muted">{{ review.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">
+        На этот курс еще нет отзывов.
+    </div>
+{% endif %}
+{% endblock %}
